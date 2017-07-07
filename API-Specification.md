@@ -1,5 +1,5 @@
 ## Boundary
-### GET /api/v:version/boundary/admin1. Returns all admin1(district) boundaries.
+### GET /api/v:version/boundary/admin1s. Returns all admin1(district) boundaries.
 Query Params:
 
 Optional Params:
@@ -11,7 +11,7 @@ Response Struct:
 ```
 {
     "count": :total_count,
-    "next": "http://localhost:8000/api/v1/boundary/admin1s?page=2",
+    "next": "/api/v:version/boundary/admin1s?page=2",
     "previous": null,
     "features": [
         {
