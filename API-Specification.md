@@ -28,3 +28,32 @@ Response Struct:
 ```
 Some reference to KLP codebase:
 * [Admin1s](https://github.com/klpdotorg/dubdubdub/blob/develop/apps/schools/api_views/boundary.py#L109), [KLPListAPIView](https://github.com/klpdotorg/dubdubdub/blob/develop/apps/common/views.py#L25), [BoundarySerializer](https://github.com/klpdotorg/dubdubdub/blob/develop/apps/schools/serializers.py#L22), [URL.py](https://github.com/klpdotorg/dubdubdub/blob/develop/dubdubdub/api_urls.py#L104)
+
+
+### GET /api/v:version/boundary/admin1/:id/admin2. Returns all admin2(block) boundaries.
+Query Params:
+
+Optional Params:
+* `bbox` => Bounding box to search within e.g. 77.349415,12.822471,77.904224,14.130930
+
+Response Struct:
+```
+{
+    "count": :total_count,
+    "next": "/api/v:version/boundary/admin1/:id/admin2/?page=2",
+    "previous": null,
+    "features": [
+        {
+            "id": :boundary_id,
+            "name": :boundary_name,
+            "dise_slug": :boundary_dise_slug,
+            "type": "block",
+            "school_type": :boundary_type,
+            "status": :boundary_status
+        },
+        ...
+    ]
+}
+```
+Some reference to KLP codebase:
+* [Admin2sInsideAdmin1](https://github.com/klpdotorg/dubdubdub/blob/develop/apps/schools/api_views/boundary.py#L146)
