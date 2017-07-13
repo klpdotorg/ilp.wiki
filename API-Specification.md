@@ -216,7 +216,13 @@ Response struct:
         ...
     ]
 }
-}
+
+When geometry=yes
+
+{
+    "count": :institute_count,
+    "next": "http://localhost:8000/api/v1/schools/list/?geometry=yes&page=2",
+    "previous": null,
     "type": "FeatureCollection",
     "features": [
         {
@@ -229,26 +235,29 @@ Response struct:
             },
             "type": "Feature",
             "properties": {
-                "id": 1801,
-                "name": "GOVT- HIGHER PRIMARY SCHOOL ANAWAL",
+                "id": :institution_id,
+                "name": :institution_name,
                 "boundary": {
-                    "id": 718,
-                    "name": "neerabudhihal",
-                    "dise_slug": "badami-neerabudhihal",
+                    "id": :boundary_id,
+                    "name": :boundary_name,
+                    "dise_slug": :boundary_dise_slug,
                     "type": "cluster",
-                    "school_type": "primaryschool",
-                    "status": 2
+                    "school_type": :institute_type,
+                    "status": :boundary_status
                 },
-                "admin1": "bagalkot",
-                "admin2": "badami",
-                "admin3": "neerabudhihal",
-                "address_full": "Neerabudhihal",
-                "dise_info": "29020100701",
+                "admin1": :institution_admin1(district),
+                "admin2": :institution_admin2(block),
+                "admin3": :institution_admin3(cluster),
+                "address_full": :institution_address,
+                "dise_info": "", #TODO
                 "type": {
-                    "id": 1,
-                    "name": "Primary School"
+                    "id": :institute_type_id,
+                    "name": :institute_type
                 },
                 "meeting_reports": []
             }
-        }
+        },
+        ...
+    ]     
+}
 ```
