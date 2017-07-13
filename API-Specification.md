@@ -1,8 +1,6 @@
 ## Boundary
 ### GET /api/v:version/boundary/admin1s. Returns all admin1(district) boundaries.
 Query Params:
-
-Optional Params:
 * `school_type` => [all]/primary_school/preschools
 * `bbox` => Bounding box to search within e.g. 77.349415,12.822471,77.904224,14.130930
 * `meetingreport` => true
@@ -19,7 +17,7 @@ Response Struct:
             "name": :boundary_name,
             "dise_slug": :boundary_dise_slug,
             "type": "district",
-            "school_type": :boundary_type,
+            "school_type": :institute_type,
             "status": :boundary_status
         },
         ...
@@ -32,8 +30,6 @@ Some reference to KLP codebase:
 
 ### GET /api/v:version/boundary/admin1/:id/admin2. Returns all admin2(block) boundaries in the district.
 Query Params:
-
-Optional Params:
 * `bbox` => Bounding box to search within e.g. 77.349415,12.822471,77.904224,14.130930
 
 Response Struct:
@@ -48,7 +44,7 @@ Response Struct:
             "name": :boundary_name,
             "dise_slug": :boundary_dise_slug,
             "type": "block",
-            "school_type": :boundary_type,
+            "school_type": :institute_type,
             "status": :boundary_status
         },
         ...
@@ -61,8 +57,6 @@ Some reference to KLP codebase:
 
 ### GET /api/v:version/boundary/admin1/:id/admin3. Returns all admin3(cluster) boundaries in the district.
 Query Params:
-
-Optional Params:
 * `bbox` => Bounding box to search within e.g. 77.349415,12.822471,77.904224,14.130930
 
 Response Struct:
@@ -77,7 +71,7 @@ Response Struct:
             "name": :boundary_name,
             "dise_slug": :boundary_dise_slug,
             "type": "cluster",
-            "school_type": :boundary_type,
+            "school_type": :institute_type,
             "status": :boundary_status
         },
         ...
@@ -90,8 +84,6 @@ Some reference to KLP codebase:
 
 ### GET  /api/v:version/boundary/admin2s. Returns all admin2(block).
 Query Params:
-
-Optional Params:
 * `school_type` => [all]/primary_school/preschools
 * `bbox` => Bounding box to search within e.g. 77.349415,12.822471,77.904224,14.130930
 * `meetingreport` => true
@@ -108,13 +100,13 @@ Response Struct:
             "name": :boundary_name,
             "dise_slug": :boundary_dise_slug,
             "type": "block",
-            "school_type": :boundary_type,
+            "school_type": :institute_type,
             "parent": {
                 "id": :boundary_parent_id,
                 "name": :boundary_parent_name,
                 "dise_slug": :boundary_parent_dise_slug,
                 "type": "district",
-                "school_type": :boundary_parent_type,
+                "school_type": :institute_type,
                 "status": :boundary_status
             }
         },
@@ -128,8 +120,6 @@ Some reference to KLP codebase:
 
 ### GET /api/v:version/boundary/admin2/:id/admin3. Returns all admin3(cluster) boundaries in the block.
 Query Params:
-
-Optional Params:
 * `bbox` => Bounding box to search within e.g. 77.349415,12.822471,77.904224,14.130930
 
 Response Struct:
@@ -144,7 +134,7 @@ Response Struct:
             "name": :boundary_name,
             "dise_slug": :boundary_dise_slug,
             "type": "cluster",
-            "school_type": :boundary_type,
+            "school_type": :institute_type,
             "status": :boundary_status
         },
         ...
@@ -157,8 +147,6 @@ Some reference to KLP codebase:
 
 ### GET /api/v:version/boundary/admin3s. Returns all admin1(district) boundaries.
 Query Params:
-
-Optional Params:
 * `school_type` => [all]/primary_school/preschools
 * `bbox` => Bounding box to search within e.g. 77.349415,12.822471,77.904224,14.130930
 * `meetingreport` => true
@@ -175,7 +163,7 @@ Response Struct:
             "name": :boundary_name,
             "dise_slug": :boundary_dise_slug,
             "type": "district",
-            "school_type": :boundary_type,
+            "school_type": :institute_type,
             "status": :boundary_status
         },
         ...
@@ -184,3 +172,83 @@ Response Struct:
 ```
 Some reference to KLP codebase:
 * [Admin3s](https://github.com/klpdotorg/dubdubdub/blob/develop/apps/schools/api_views/boundary.py#L242)
+
+
+## School
+### GET GET /api/v:version/schools/list. Returns 50 school name and IDs. Paginated.
+Query Params:
+* `geometry` => [no]/yes
+* `school_type` => preschools/primaryschools/[both]
+* `admin1, admin2, admin3` => :adminX_id (Default: '')
+* `partner_id` => :partner_id (Default: '')
+* `academic_year` => :academic_year (Default: settings.DEFAULT_ACADEMIC_YEAR)
+* `programmes` => :programme_ids (seperated by commas)
+
+Response struct:
+```
+{
+    "count": :institution_count,
+    "next": "http://localhost:8000/api/v1/schools/list/page=2",
+    "previous": null,
+    "features": [
+        {
+            "id": :institution_id,
+            "name": :institution_name,
+            "boundary": {
+                "id": :boundary_id,
+                "name": :boundary_name,
+                "dise_slug": :boundary_dise_slug,
+                "type": "cluster",
+                "school_type": :institute_type,
+                "status": :boundary_status
+            },
+            "admin1": :institution_admin1(district),
+            "admin2": :institution_admin2(block),
+            "admin3": :institution_admin3(cluster),
+            "address_full": :institution_address,
+            "dise_info": "", #TODO
+            "type": {
+                "id": :institute_type_id,
+                "name": :institute_type
+            },
+            "meeting_reports": []
+        },
+        ...
+    ]
+}
+}
+    "type": "FeatureCollection",
+    "features": [
+        {
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    75.4726025,
+                    16.1007215
+                ]
+            },
+            "type": "Feature",
+            "properties": {
+                "id": 1801,
+                "name": "GOVT- HIGHER PRIMARY SCHOOL ANAWAL",
+                "boundary": {
+                    "id": 718,
+                    "name": "neerabudhihal",
+                    "dise_slug": "badami-neerabudhihal",
+                    "type": "cluster",
+                    "school_type": "primaryschool",
+                    "status": 2
+                },
+                "admin1": "bagalkot",
+                "admin2": "badami",
+                "admin3": "neerabudhihal",
+                "address_full": "Neerabudhihal",
+                "dise_info": "29020100701",
+                "type": {
+                    "id": 1,
+                    "name": "Primary School"
+                },
+                "meeting_reports": []
+            }
+        }
+```
