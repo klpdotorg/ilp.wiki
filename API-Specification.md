@@ -238,12 +238,7 @@ When geometry=yes
                 "id": :institution_id,
                 "name": :institution_name,
                 "boundary": {
-                    "id": :boundary_id,
-                    "name": :boundary_name,
-                    "dise_slug": :boundary_dise_slug,
-                    "type": "cluster",
-                    "school_type": :institute_type,
-                    "status": :boundary_status
+                    ...
                 },
                 "admin1": :institution_admin1(district),
                 "admin2": :institution_admin2(block),
