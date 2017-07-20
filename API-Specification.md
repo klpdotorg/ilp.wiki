@@ -2,7 +2,6 @@
 ### GET /api/v:version/boundary/admin1s. Returns all admin1(district) boundaries.
 Query Params:
 * `school_type` => [all]/primary_school/preschools
-* `bbox` => Bounding box to search within e.g. 77.349415,12.822471,77.904224,14.130930
 * `meetingreport` => true
 
 Response Struct:
@@ -11,7 +10,7 @@ Response Struct:
     "count": :total_count,
     "next": "/api/v:version/boundary/admin1s?page=2",
     "previous": null,
-    "features": [
+    "results": [
         {
             "id": :boundary_id,
             "name": :boundary_name,
@@ -30,7 +29,6 @@ Some reference to KLP codebase:
 
 ### GET /api/v:version/boundary/admin1/:id/admin2. Returns all admin2(block) boundaries in the district.
 Query Params:
-* `bbox` => Bounding box to search within e.g. 77.349415,12.822471,77.904224,14.130930
 
 Response Struct:
 ```
@@ -38,7 +36,7 @@ Response Struct:
     "count": :total_count,
     "next": "/api/v:version/boundary/admin1/:id/admin2/?page=2",
     "previous": null,
-    "features": [
+    "results": [
         {
             "id": :boundary_id,
             "name": :boundary_name,
@@ -57,7 +55,6 @@ Some reference to KLP codebase:
 
 ### GET /api/v:version/boundary/admin1/:id/admin3. Returns all admin3(cluster) boundaries in the district.
 Query Params:
-* `bbox` => Bounding box to search within e.g. 77.349415,12.822471,77.904224,14.130930
 
 Response Struct:
 ```
@@ -65,7 +62,7 @@ Response Struct:
     "count": :total_count,
     "next": "/api/v:version/boundary/admin1/:id/admin3/?page=2",
     "previous": null,
-    "features": [
+    "results": [
         {
             "id": :boundary_id,
             "name": :boundary_name,
@@ -85,7 +82,6 @@ Some reference to KLP codebase:
 ### GET  /api/v:version/boundary/admin2s. Returns all admin2(block).
 Query Params:
 * `school_type` => [all]/primary_school/preschools
-* `bbox` => Bounding box to search within e.g. 77.349415,12.822471,77.904224,14.130930
 * `meetingreport` => true
 
 Response Struct:
@@ -94,7 +90,7 @@ Response Struct:
     "count": :total_count,
     "next": "/api/v:version/boundary/admin2s?page=2",
     "previous": null,
-    "features": [
+    "results": [
         {
             "id": :boundary_id,
             "name": :boundary_name,
@@ -120,7 +116,6 @@ Some reference to KLP codebase:
 
 ### GET /api/v:version/boundary/admin2/:id/admin3. Returns all admin3(cluster) boundaries in the block.
 Query Params:
-* `bbox` => Bounding box to search within e.g. 77.349415,12.822471,77.904224,14.130930
 
 Response Struct:
 ```
@@ -128,7 +123,7 @@ Response Struct:
     "count": :total_count,
     "next": "/api/v:version/boundary/admin2/:id/admin3/?page=2",
     "previous": null,
-    "features": [
+    "results": [
         {
             "id": :boundary_id,
             "name": :boundary_name,
@@ -148,7 +143,6 @@ Some reference to KLP codebase:
 ### GET /api/v:version/boundary/admin3s. Returns all admin1(district) boundaries.
 Query Params:
 * `school_type` => [all]/primary_school/preschools
-* `bbox` => Bounding box to search within e.g. 77.349415,12.822471,77.904224,14.130930
 * `meetingreport` => true
 
 Response Struct:
@@ -157,7 +151,7 @@ Response Struct:
     "count": :total_count,
     "next": "/api/v:version/boundary/admin3s?page=2",
     "previous": null,
-    "features": [
+    "results": [
         {
             "id": :boundary_id,
             "name": :boundary_name,
