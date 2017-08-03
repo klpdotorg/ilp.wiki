@@ -1,3 +1,8 @@
+[How to run tests](https://github.com/klpdotorg/ilp/wiki/Writing-tests-for-endpoints#how-to-run-tests)
+[Writing tests for endpoints](https://github.com/klpdotorg/ilp/wiki/Writing-tests-for-endpoints#writing-tests-for-endpoints)- Where the code lies
+- [How to create fixtures](#how-to-create-fixtures)
+- Writing an actual test
+
 # How to run tests
 
 To test a particular app, under the virtual environment, type:
