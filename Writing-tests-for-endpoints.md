@@ -2,7 +2,7 @@
 * [Writing tests for endpoints](#writing-tests-for-endpoints)
 * * [Where the code lies](#where-the-code-lies)
 * * [How to create fixtures](#how-to-create-fixtures)
-* [Writing your first test](writing-tests)
+* [Writing your first test](#writing-tests)
 
 # How to run tests
 
