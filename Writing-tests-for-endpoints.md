@@ -1,6 +1,6 @@
 * [Running Tests](#how-to-run-tests)
 * [Writing tests for endpoints](#writing-tests-for-endpoints)
-* * [Where the code lies] (#where-the-code-lies)
+* * [Where the code lies](#where-the-code-lies)
 * * [How to create fixtures](#how-to-create-fixtures)
 * [Step-by-step guide to writing a test] (#writing-tests)
 
