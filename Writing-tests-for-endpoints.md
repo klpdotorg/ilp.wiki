@@ -2,6 +2,7 @@
 * [Writing tests for endpoints](#writing-tests-for-endpoints)
 * * [Where the code lies](#where-the-code-lies)
 * * [How to create fixtures](#how-to-create-fixtures)
+* * [Testing with materialized views](#handling-materialized-views)
 * [Writing your first test](#writing-tests)
 
 # How to run tests
