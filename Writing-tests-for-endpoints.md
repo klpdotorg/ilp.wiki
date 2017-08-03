@@ -1,7 +1,8 @@
-[How to run tests](https://github.com/klpdotorg/ilp/wiki/Writing-tests-for-endpoints#how-to-run-tests)
-[Writing tests for endpoints](https://github.com/klpdotorg/ilp/wiki/Writing-tests-for-endpoints#writing-tests-for-endpoints)- Where the code lies
-- [How to create fixtures](#how-to-create-fixtures)
-- Writing an actual test
+* [Running Tests](#how-to-run-tests)
+* [Writing tests for endpoints](#writing-tests-for-endpoints)
+* * [Where the code lies] (#where-the-code-lies)
+* * [How to create fixtures](#how-to-create-fixtures)
+* [Step-by-step guide to writing a test] (#writing-tests)
 
 # How to run tests
 
@@ -21,12 +22,22 @@ If there are any failures in the console, that's a RED FLAG!
 
 Under apps, there's a "tests" folder. In this folder, there's a base `IlpTestCase` defined in the test_case.py class. This base class loads fixtures once per TestCase making tests run faster.<em> **This should be sub-classed everywhere for efficient running of tests and loading fixtures** </em> 
 
-Test fixtures data is checked in under `apps/tests/fixtures`. Please read on below for more info on fixtures. Any new fixture that's created should be checked into this folder with an appropriate name.
+Each app has its own test_*.py file. To test API endpoints, name the file test_api.py. 
+
+`Example: apps/boundary/test_api.py`
+
+Test fixtures data is checked in under `apps/tests/test-fixtures`. Please read on below for more info on fixtures. Any new fixture that's created should be checked into this folder with an appropriate name.
 
 
 ## How to create fixtures
 
-Most of the tests for the endpoints are not true "unit tests". Instead, they are more of a hybrid of integration-unit tests. It is easier to test ILP with actual production data because there are so many tables and inter-dependencies. The approach that has been taken so far is to dump data using the `dumpdata` command and then load them as fixtures using `loaddata`.We really only want these fixtures to be loaded once and not torn down every time a test finishes. This is done via Django's `setUpTestData` method under `/apps/tests/test_case.py`:
+Most of the tests for the endpoints are not true "unit tests". Instead, they are more of a hybrid of integration-unit tests. It is easier to test ILP with actual production data because there are so many tables, materialized views and inter-dependencies. Creating the data via the setUp method can become very painful after a point. 
+
+The approach that has been taken so far is to dump data from each app using the `dumpdata` command and then load them as fixtures using `loaddata`. 
+
+    Example: dumpdata boundary --indent 4 > test_boundary.json
+
+We really only want these fixtures to be loaded once and not torn down every time a test finishes. This is done via Django's `setUpTestData` method under `/apps/tests/test_case.py`:
 
     @classmethod
     def setUpTestData(self):
@@ -36,6 +47,18 @@ Most of the tests for the endpoints are not true "unit tests". Instead, they are
         call_command('loaddata', 'apps/tests/fixtures/test_boundary', verbosity=0)
 
 So, if a new fixture file has to be loaded here, just add another call_command line to the above and check-in the fixture file under `apps/tests/fixtures`
+
+## Handling materialized views
+
+ILP will rely on a lot of materialized views for queries and hence, the test infra should mirror this. The approach taken is to create a django-admin management command that will run custom SQL to create the materialized views. This django-admin command is invoked from the setUpTestData method in IlpTestCase.
+
+The django-admin command is called `creatematviews` and resides under `apps/boundary/management/commands`. This file can be modified to create more materialized views as necessary later. 
+
+To test the django-admin command outside of tests, try:
+
+    python manage.py creatematviews
+
+This should attempt drop/re-creation of materialized views
 
 ## Writing tests
 
