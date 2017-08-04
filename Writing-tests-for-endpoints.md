@@ -13,7 +13,7 @@ To test a particular app, under the virtual environment, type:
 
 For example, to run all tests for the **boundary endpoint**, type:
 
-      ./manage.py test boundary
+      ./manage.py test boundary --keepdb
 
 If there are any failures in the console, that's a RED FLAG!
 
@@ -28,7 +28,6 @@ Each app has its own test_*.py file. To test API endpoints, name the file test_a
 `Example: apps/boundary/test_api.py`
 
 Test fixtures data is checked in under `apps/tests/test-fixtures`. Please read on below for more info on fixtures. Any new fixture that's created should be checked into this folder with an appropriate name.
-
 
 ## How to create fixtures
 
@@ -70,3 +69,30 @@ This should attempt drop/re-creation of materialized views
 5. Now write your tests and see them fly!
 
 Please check out a sample under `apps/boundary/test_api.py`. Other tests can follow a similar pattern.
+
+
+
+
+## Where the code lies
+
+Under each apps, there is a "tests" folder (if not try to split tests.py file). This tests folder contains test_fixtures/ and test_*.py (can split up if needed).
+
+## How to create fixtures.
+
+You can use [https://github.com/davedash/django-fixture-magic](django-fixture-magic) to create fixtures, so you don't need to dump all the data instead you can specify PK of the model and get a dump of that particular object and its related data alone.
+
+- Add up `django-fixtures` to INSTALLED_APPS.
+- `python manage.py dump_object APP.MODEL PK1 PK2 PK3 ... > test_fixtures/new_fixture.json`
+- You can load up the fixtures in your test like 
+  `call_command('loaddata', 'apps/schools/tests/test_fixtures/institution')` in your testcases.
+- if needed you can create a `meta.py` file inside `test_fixtures/` and store infos about the fixtures, so that you can compare the details in your test cases.
+- to run meterialzied_view. you can use `call_command('run_materialized_view')` (common/management/commands/run_mat_view.py).
+
+Sample setUpTestData() looks like this:
+```
+    @classmethod
+    def setUpTestData(cls):
+        call_command('loaddata',
+                     'apps/schools/tests/test_fixtures/institution')
+        call_command('run_materialized_view')
+```
