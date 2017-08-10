@@ -1,5 +1,7 @@
 # Options for URL designs for our endpoints.
 
+***
+
 ## Approach 1:
 
 At present, URLs for the endpoints have the state id in them. For example:
@@ -20,6 +22,8 @@ How do we allow people to query info at an India level without specifying state?
 
 There will be some amount of code changes to accomodate this. But it is do-able at this point.
 
+***
+
 ## Approach 2:
 
 Another way to look at the data is to always assume India-level info and filter per state if needed.
@@ -31,3 +35,7 @@ Pass the state as a filter via query param. If no state is passed in, we get Ind
 
 Code-wise, this approach is also clean. If no query param is passed in, we don't do any filtering at all and return ALL the data we have. If a param is passed, we filter per state.
 
+***
+### Comments:
+
+Subha: Okay with either approach. I am a bit partial towards Approach 1 because the URLs are so neat. But Approach 2 also is quite readable once we look at the query params.
