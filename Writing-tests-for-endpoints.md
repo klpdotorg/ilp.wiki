@@ -23,30 +23,32 @@ Most of the tests for the endpoints are not true "unit tests". Instead, they are
 
 ## Where the code lies
 
-Under apps, there's a "tests" folder. In this folder, there's a base `IlpTestCase` defined in the test_case.py class. This base class loads fixtures once per TestCase making tests run faster.<em> **This should be sub-classed everywhere for efficient running of tests and loading fixtures** </em> 
+Under each apps, there is a "tests" folder (if not try to split tests.py file). This tests folder contains test_fixtures/ and test_*.py (can split up if needed).
 
-Each app has its own test_*.py file. To test API endpoints, name the file test_api.py. 
+## How to create fixtures.
 
-`Example: apps/boundary/test_api.py`
+You can use [https://github.com/davedash/django-fixture-magic](django-fixture-magic) to create fixtures, so you don't need to dump all the data instead you can specify PK of the model and get a dump of that particular object and its related data alone.
 
-Test fixtures data is checked in under `apps/tests/test-fixtures`. Please read on below for more info on fixtures. Any new fixture that's created should be checked into this folder with an appropriate name.
+- Add up `fixture-magic` to INSTALLED_APPS.
+- `python manage.py dump_object APP.MODEL PK1 PK2 PK3 ... > test_fixtures/new_fixture.json`
+- You can load up the fixtures in your test like 
+  `call_command('loaddata', 'apps/schools/tests/test_fixtures/institution')` in your testcases.
+- if needed you can create a `meta.py` file inside `test_fixtures/` and store infos about the fixtures, so that you can compare the details in your test cases.
+- to run materialized_view. you can use `call_command('run_materialized_view')` (common/management/commands/run_mat_view.py).
 
-## How to create fixtures
+We really only want these fixtures to be loaded once and not torn down every time a test finishes. This is done via Django's `setUpTestData` method:
 
-The approach that has been taken so far is to dump data from each app using the `dumpdata` command and then load them as fixtures using `loaddata`. 
-
-    Example: dumpdata boundary --indent 4 > test_boundary.json
-
-We really only want these fixtures to be loaded once and not torn down every time a test finishes. This is done via Django's `setUpTestData` method under `/apps/tests/test_case.py`:
-
+Sample setUpTestData() looks like this:
+```
     @classmethod
-    def setUpTestData(self):
-        #Load fixtures
-        print ("loading fixtures")
-        call_command('loaddata', 'apps/tests/fixtures/common', verbosity=0)
-        call_command('loaddata', 'apps/tests/fixtures/test_boundary', verbosity=0)
+    def setUpTestData(cls):
+        call_command('loaddata',
+                     'apps/schools/tests/test_fixtures/institution')
+        call_command('run_materialized_view')
+```
 
-So, if a new fixture file has to be loaded here, just add another call_command line to the above and check-in the fixture file under `apps/tests/fixtures`
+
+So, if a new fixture file has to be loaded here, just add another call_command line to the above and check-in the fixture file under `apps/<module>/tests/test_fixtures`
 
 ## Handling materialized views
 
@@ -73,26 +75,5 @@ Please check out a sample under `apps/boundary/test_api.py`. Other tests can fol
 
 
 
-## Where the code lies
 
-Under each apps, there is a "tests" folder (if not try to split tests.py file). This tests folder contains test_fixtures/ and test_*.py (can split up if needed).
 
-## How to create fixtures.
-
-You can use [https://github.com/davedash/django-fixture-magic](django-fixture-magic) to create fixtures, so you don't need to dump all the data instead you can specify PK of the model and get a dump of that particular object and its related data alone.
-
-- Add up `django-fixtures` to INSTALLED_APPS.
-- `python manage.py dump_object APP.MODEL PK1 PK2 PK3 ... > test_fixtures/new_fixture.json`
-- You can load up the fixtures in your test like 
-  `call_command('loaddata', 'apps/schools/tests/test_fixtures/institution')` in your testcases.
-- if needed you can create a `meta.py` file inside `test_fixtures/` and store infos about the fixtures, so that you can compare the details in your test cases.
-- to run materialized_view. you can use `call_command('run_materialized_view')` (common/management/commands/run_mat_view.py).
-
-Sample setUpTestData() looks like this:
-```
-    @classmethod
-    def setUpTestData(cls):
-        call_command('loaddata',
-                     'apps/schools/tests/test_fixtures/institution')
-        call_command('run_materialized_view')
-```
