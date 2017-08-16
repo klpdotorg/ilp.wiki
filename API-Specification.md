@@ -1,3 +1,14 @@
+# Boundary
+# Admin boundaries
+> /api/v:version/boundary/admin1s  
+> /api/v:version/boundary/admin1/:id/admin2  
+> /api/v:version/boundary/admin1/:id/admin3  
+> /api/v:version/boundary/admin3s  
+
+# Institutions
+# StudentGroups
+# Students
+-------
 ## Boundary
 ### GET /api/v:version/boundary/admin1s. Returns all admin1(district) boundaries.
 Query Params:
