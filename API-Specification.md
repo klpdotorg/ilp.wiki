@@ -318,8 +318,8 @@ Response Struct:
                 "id": :institute_type_char_id,
                 "name": :institute_type
             },
-            "num_boys": "26",
-            "num_girls": "20",
+            "num_boys": :insitution.instituionstugendercount.boys,
+            "num_girls": :insitution.instituionstugendercount.girls,
             "basic_facilities": {
                 #TODO
                 "playground": :bool,
