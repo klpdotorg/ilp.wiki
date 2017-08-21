@@ -270,3 +270,69 @@ When geometry=yes
 Some reference to KLP codebase:
 
 SchoolsList: https://github.com/klpdotorg/dubdubdub/blob/develop/apps/schools/api_views/school.py#L30
+
+### GET /api/v1/schools/info. Returns 50 school name and IDs. Paginated.
+Optional query parameters:
+
+* `geometry` => [no] / yes
+* `school_type` => [both] / preschools / primaryschools
+* `admin1` => [""] / :admin1Id
+* `admin2` => [""] / :admin2Iid
+* `admin3` => [""] / :admin3Iid
+* `partner_id` => [""] / :partnerId
+* `academic_year` => [settings.DEFAULT_ACADEMIC_YEAR] / :academicYear
+* `programmes` => [""] / :programme_ids (seperated by commas)
+
+Response Struct:
+```
+{
+    "count": :boundary_count,
+    "next": "/api/v1/schools/info/?page=2",
+    "previous": null,
+    "features": [
+        {
+            "id": :institution_id,
+            "name": :institution_name,
+            "mgmt": :institution_management,
+            "cat": :institution_category,
+            "moi": :institution_moi,
+            "sex": :institution_gender,
+            "address_full": :institution_address,
+            "landmark": :institution_landmark,
+            "identifiers": :institution_identifiers,
+            "admin3": :boundary_serializer(),
+            "admin2": :boundary_serializer(),
+            "admin1": :boundary_serializer(),
+            "buses": #TODO,
+            "parliament": {
+                "id": :institution.institution_mp_id,
+                "name": :institution.institution_mp.name
+            },
+            "assembly": {
+                "id": :institution.institution_mla_id,
+                "name": :institution.institution_mla.name
+            },
+            "ward": null,
+            "dise_code": :institution.dise_code,
+            "type": {
+                "id": :institute_type_char_id,
+                "name": :institute_type
+            },
+            "num_boys": "26",
+            "num_girls": "20",
+            "basic_facilities": {
+                #TODO
+                "playground": :bool,
+                "library": :bool,
+                "computer_lab": :bool
+            },
+            "images": [] #TODO,
+            "has_volunteer_activities": :bool #TODO
+        },
+        ...
+    ]
+}
+```
+Some reference to KLP codebase:
+
+SchoolsInfo: https://github.com/klpdotorg/dubdubdub/blob/develop/apps/schools/api_views/school.py#L103
