@@ -180,20 +180,23 @@ Some reference to KLP codebase:
 
 
 ## School
-### GET GET /api/v:version/schools/list. Returns 50 school name and IDs. Paginated.
-Query Params:
-* `geometry` => [no]/yes
-* `school_type` => preschools/primaryschools/[both]
-* `admin1, admin2, admin3` => :adminX_id (Default: '')
-* `partner_id` => :partner_id (Default: '')
-* `academic_year` => :academic_year (Default: settings.DEFAULT_ACADEMIC_YEAR)
-* `programmes` => :programme_ids (seperated by commas)
+### GET /api/v1/schools/list. Returns 50 school name and IDs. Paginated.
+Optional query parameters:
 
-Response struct:
+* `geometry` => [no] / yes
+* `school_type` => [both] / preschools / primaryschools
+* `admin1` => [""] / :admin1Id
+* `admin2` => [""] / :admin2Iid
+* `admin3` => [""] / :admin3Iid
+* `partner_id` => [""] / :partnerId
+* `academic_year` => [settings.DEFAULT_ACADEMIC_YEAR] / :academicYear
+* `programmes` => [""] / :programme_ids (seperated by commas)
+
+Response Struct:
 ```
 {
     "count": :institution_count,
-    "next": "http://localhost:8000/api/v1/schools/list/page=2",
+    "next": /api/v1/schools/list/page=2,
     "previous": null,
     "features": [
         {
@@ -213,10 +216,9 @@ Response struct:
             "address_full": :institution_address,
             "dise_info": "", #TODO
             "type": {
-                "id": :institute_type_id,
+                "id": :institute_type_char_id,
                 "name": :institute_type
-            },
-            "meeting_reports": []
+            }
         },
         ...
     ]
@@ -225,25 +227,23 @@ Response struct:
 When geometry=yes
 
 {
-    "count": :institute_count,
-    "next": "http://localhost:8000/api/v1/schools/list/?geometry=yes&page=2",
+    "count": :institution_count,
+    "next": "/api/v1/schools/list/?geometry=yes&page=2",
     "previous": null,
     "type": "FeatureCollection",
-    "features": [
+    "results": [
         {
-            "geometry": {
-                "type": "Point",
-                "coordinates": [
-                    75.4726025,
-                    16.1007215
-                ]
-            },
             "type": "Feature",
             "properties": {
                 "id": :institution_id,
                 "name": :institution_name,
                 "boundary": {
-                    ...
+                    "id": :boundary_id,
+                    "name": :boundary_name,
+                    "dise_slug": :boundary_dise_slug,
+                    "type": "cluster",
+                    "school_type": :institute_type,
+                    "status": :boundary_status
                 },
                 "admin1": :institution_admin1(district),
                 "admin2": :institution_admin2(block),
@@ -251,13 +251,22 @@ When geometry=yes
                 "address_full": :institution_address,
                 "dise_info": "", #TODO
                 "type": {
-                    "id": :institute_type_id,
+                    "id": :institute_type_char_id,
                     "name": :institute_type
-                },
-                "meeting_reports": []
+                }
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    75.4726025,
+                    16.1007215
+                ]
             }
         },
         ...
-    ]     
-}
+    ]
+}    
 ```
+Some reference to KLP codebase:
+
+SchoolsList: https://github.com/klpdotorg/dubdubdub/blob/develop/apps/schools/api_views/school.py#L30
