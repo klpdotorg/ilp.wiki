@@ -1,17 +1,41 @@
 # Boundary
-# Admin boundaries
+## Admin boundaries
 > /api/v:version/boundary/admin1s  
 > /api/v:version/boundary/admin1/:id/admin2  
 > /api/v:version/boundary/admin1/:id/admin3  
 > /api/v:version/boundary/admin3s  
-
+## Boundaries
+> /api/v:version/boundaries/
 # Institutions
 # StudentGroups
+> /api/v:version/institution/{institutionid}/studentgroups/  
+> /api/v:version/studentgroups/  
+> /api/v:version/students/{student id}/studentgroups/  
 # Students
+> /api/v:version/students/  
+> /api/v:version/institution/{institutionid}/studentgroups/{id}/students/  
+> /api/v:version/studentgroups/{id}/students/  
 -------
-## Boundary
+## Boundaries
+
+Supports all CRUD operations for Boundaries (POST, PUT, PATCH, GET, LIST, DELETE). JSON structure is similar to TADA. Currently, delete is not working. TBD later.  
+
+### CREATE 
+
+Sample JSON to post:  
+```  
+{'parent': '2', 'name': 'test_SD', 'boundary_type': 'SD',
+        'type': 'primary','status': 'AC'}  
+```
+### GET
+`/boundaries` returns all boundaries  
+Query params:  
+`boundary_type` = 'pre' or 'primary'. Will return boundaries of the type if specified. (OPTIONAL)  
+`parent` = parent id. Returns all children of a particular parent boundary. (OPTIONAL)  
+
+## Admin Boundaries
 ### GET /api/v:version/boundary/admin1s. Returns all admin1(district) boundaries.
-Query Params:
+Query Params:  
 * `school_type` => [all]/primary_school/preschools
 * `meetingreport` => true
 
