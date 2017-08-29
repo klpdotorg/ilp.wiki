@@ -5,7 +5,10 @@
 > /api/v:version/boundary/admin1/:id/admin3  
 > /api/v:version/boundary/admin3s  
 ## Boundaries
-> /api/v:version/boundaries/
+> /api/v:version/boundaries/  
+# BoundaryType  
+> /api/v:version/boundarytype  
+> /api/v:version/boundarytype/<pk>  
 # Institutions
 # StudentGroups
 > /api/v:version/institution/{institutionid}/studentgroups/  
