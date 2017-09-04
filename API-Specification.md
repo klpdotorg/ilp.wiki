@@ -6,6 +6,9 @@
 > /api/v:version/boundary/admin3s  
 ## Boundaries
 > /api/v:version/boundaries/  
+## ElectoralBoundaries  
+> /api/v1/boundary/assemblies    
+> /api/v1/boundary/parliaments  
 # BoundaryType  
 > /api/v:version/boundarytype  
 > /api/v:version/boundarytype/<pk>  
