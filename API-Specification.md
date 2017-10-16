@@ -1,3 +1,6 @@
+# Users   
+## Register a new user
+> /api/v:version/users/register   
 # Boundary
 ## Admin boundaries
 > /api/v:version/boundary/admin1s  
@@ -22,6 +25,21 @@
 > /api/v:version/institution/{institutionid}/studentgroups/{id}/students/  
 > /api/v:version/studentgroups/{id}/students/  
 -------
+## Users   
+### Register a new user   
+POST to the /users/register endpoint with the following fields:   
+`{
+    "email": [
+        "This field is required."
+    ],
+    "password": [
+        "This field is required."
+    ],
+    "mobile_no": [
+        "This field is required."
+    ]
+}`   
+
 ## Boundaries
 
 Supports all CRUD operations for Boundaries (POST, PUT, PATCH, GET, LIST, DELETE). JSON structure is similar to TADA. Currently, delete is not working. TBD later.  
