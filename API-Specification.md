@@ -383,7 +383,8 @@ Response Struct:
 ```
 Some reference to KLP codebase:
 
-SchoolsInfo: https://github.com/klpdotorg/dubdubdub/blob/develop/apps/schools/api_views/school.py#L103
+StoryMetaView: https://github.com/klpdotorg/dubdubdub/blob/develop/apps/stories/api_views.py#L652
+ILP(QGroupAnswersMetaAPIView): https://github.com/klpdotorg/ilp/blob/master/apps/assessments/api_views/answers/meta.py
 
 
 ### GET /api/v1/survey/:survey_id/qgroup/:qgroup_id/answers/meta/ .
@@ -459,6 +460,9 @@ Response Struct:
 }
 ```
 
+Dubdubdub code reference:
+
+
 ### GET /api/v1/survey/:survey_id/qgroup/:qgroup_id/answers/volume/ 
 
 Returns the number of stories per month per year.
@@ -514,3 +518,7 @@ Response Struct:
     }
 }
 ```
+Some reference to KLP codebase:
+
+StoryVolumeView: https://github.com/klpdotorg/dubdubdub/blob/develop/apps/stories/api_views.py#L286
+ILP(QGroupAnswersMetaAPIView): https://github.com/klpdotorg/ilp/blob/master/apps/assessments/api_views/answers/volume.py
