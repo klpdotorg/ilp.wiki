@@ -384,3 +384,72 @@ Response Struct:
 Some reference to KLP codebase:
 
 SchoolsInfo: https://github.com/klpdotorg/dubdubdub/blob/develop/apps/schools/api_views/school.py#L103
+
+
+### GET /api/v1/survey/:survey_id/qgroup/:qgroup_id/answers/meta/ .
+Returns meta values of a question group seperated by sources and respondents. 
+
+Optional query parameters:
+
+* `source` => web / ivrs / sms / mobile / csv / community / anganwadi
+* `version` => 
+* `institution_type` => [primary] / preschools / all schools
+* `institution_id` => [""] / :institutionId
+* `admin1_id` => [""] / :admin1Id
+* `admin2_id` => [""] / :admin2Id
+* `admin3_id` => [""] / :admin3Id
+* `mp_id` => [""] / :mpId
+* `mla_id` => [""] / :mlaId
+* `start_date` => [""] / :startDate
+* `end_date` => [""] / :endDate
+
+Response Struct:
+```
+{
+    "respondents": {},
+    "web": {
+        "stories": 0,
+        "last_story": null,
+        "verified_stories": 0,
+        "schools": 0
+    },
+    "total": {
+        "stories": 0,
+        "schools": 44122,
+        "schools_with_stories": 0
+    },
+    "ivrs": {
+        "stories": 0,
+        "last_story": null,
+        "schools": 0
+    },
+    "sms": {
+        "gka_districts": [],
+        "stories": 0,
+        "last_story": null,
+        "schools": 0
+    },
+    "top_summary": null,
+    "mobile": {
+        "stories": 0,
+        "last_story": null,
+        "schools": 0
+    },
+    "csv": {
+        "stories": 83010,
+        "last_story": "2017-03-24",
+        "schools": 1033
+    },
+    "community": {
+        "stories": 0,
+        "last_story": null,
+        "schools": 0
+    },
+    "users": {},
+    "anganwadi": {
+        "stories": 0,
+        "last_story": null,
+        "schools": 0
+    }
+}
+```
