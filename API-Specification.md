@@ -381,11 +381,6 @@ Response Struct:
     ]
 }
 ```
-Some reference to KLP codebase:
-
-StoryMetaView: https://github.com/klpdotorg/dubdubdub/blob/develop/apps/stories/api_views.py#L652
-ILP(QGroupAnswersMetaAPIView): https://github.com/klpdotorg/ilp/blob/master/apps/assessments/api_views/answers/meta.py
-
 
 ### GET /api/v1/survey/:survey_id/qgroup/:qgroup_id/answers/meta/ .
 Returns meta values of a question group separated by sources and respondents. 
@@ -460,7 +455,10 @@ Response Struct:
 }
 ```
 
-Dubdubdub code reference:
+Some reference to KLP codebase:
+
+StoryMetaView: https://github.com/klpdotorg/dubdubdub/blob/develop/apps/stories/api_views.py#L652
+ILP(QGroupAnswersMetaAPIView): https://github.com/klpdotorg/ilp/blob/master/apps/assessments/api_views/answers/meta.py
 
 
 ### GET /api/v1/survey/:survey_id/qgroup/:qgroup_id/answers/volume/ 
