@@ -429,7 +429,12 @@ Response Struct:
         "last_story": null,
         "schools": 0
     },
-    "top_summary": null,
+    "top_summary": {
+        "total_schools": :inst_count,
+        "gka_schools": :gka_school_count,
+        "children_impacted": :count,
+        "education_volunteers": :count
+    },
     "mobile": {
         "stories": 0,
         "last_story": null,
