@@ -477,6 +477,7 @@ Optional query parameters:
 * `start_date` => [""] / :startDate
 * `end_date` => [""] / :endDate
 * `response_type` => [call_volume] / 
+
 Response Struct:
 ```
 {
