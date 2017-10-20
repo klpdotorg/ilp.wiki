@@ -387,7 +387,7 @@ SchoolsInfo: https://github.com/klpdotorg/dubdubdub/blob/develop/apps/schools/ap
 
 
 ### GET /api/v1/survey/:survey_id/qgroup/:qgroup_id/answers/meta/ .
-Returns meta values of a question group seperated by sources and respondents. 
+Returns meta values of a question group separated by sources and respondents. 
 
 Optional query parameters:
 
@@ -455,6 +455,61 @@ Response Struct:
         "stories": 0,
         "last_story": null,
         "schools": 0
+    }
+}
+```
+
+### GET /api/v1/survey/:survey_id/qgroup/:qgroup_id/answers/volume/ 
+
+Returns the number of stories per month per year.
+
+Optional query parameters:
+
+* `source` => web / ivrs / sms / mobile / csv / community / anganwadi
+* `version` => 
+* `institution_type` => [primary] / preschools / all schools
+* `institution_id` => [""] / :institutionId
+* `admin1_id` => [""] / :admin1Id
+* `admin2_id` => [""] / :admin2Id
+* `admin3_id` => [""] / :admin3Id
+* `mp_id` => [""] / :mpId
+* `mla_id` => [""] / :mlaId
+* `start_date` => [""] / :startDate
+* `end_date` => [""] / :endDate
+* `response_type` => [call_volume] / 
+Response Struct:
+```
+{
+    "user_groups": {},
+    "volumes": {
+        "2016": {
+            "Jan": 0,
+            "Feb": 0,
+            "Mar": 0,
+            "Apr": 0,
+            "May": 0,
+            "Jun": 3280,
+            "Jul": 7133,
+            "Aug": 10673,
+            "Sep": 12392,
+            "Oct": 11883,
+            "Nov": 11755,
+            "Dec": 9689
+        },
+        "2017": {
+            "Jan": 7995,
+            "Feb": 6216,
+            "Mar": 1994,
+            "Apr": 0,
+            "May": 0,
+            "Jun": 0,
+            "Jul": 0,
+            "Aug": 0,
+            "Sep": 0,
+            "Oct": 0,
+            "Nov": 0,
+            "Dec": 0
+        }
     }
 }
 ```
