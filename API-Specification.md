@@ -60,7 +60,7 @@ Query params:
 ## Admin Boundaries
 ### GET /api/v:version/boundary/admin1s. Returns all admin1(district) boundaries.
 Query Params:  
-* `school_type` => [all]/primary_school/preschools
+* `school_type` => [all]/primary/pre
 * `meetingreport` => true
 
 Response Struct:
