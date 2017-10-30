@@ -385,12 +385,14 @@ Response Struct:
     ]
 }
 ```
-
+## Institution Managements   
+Lists all types of institution managements possible.    
 ### GET /api/v1/instmanagements   
 ```
 [{"id":1,"name":"Department of Education"},{"id":2,"name":"SWD"},{"id":3,"name":"Local Body"},{"id":4,"name":"Pvt. Aided"},{"id":5,"name":"Pvt. Unaided"},{"id":6,"name":"Others"},{"id":7,"name":"Approved"},{"id":8,"name":"SSA"},{"id":9,"name":"KGBV"},{"id":10,"name":"Pvt. Aided SC"},{"id":11,"name":"Pvt. Aided ST"},{"id":12,"name":"Jawahar"},{"id":13,"name":"Central"},{"id":14,"name":"Sainik"},{"id":15,"name":"Central Govt."},{"id":16,"name":"NRI"},{"id":17,"name":"Madrasa-Aided"},{"id":18,"name":"Madrasa-Unaided"},{"id":19,"name":"Arabic-Aided"},{"id":20,"name":"Arabic-Unaided"},{"id":21,"name":"Sanskrit-Aided"},{"id":22,"name":"Pvt. Unaided SC"},{"id":23,"name":"Pvt. Aided ST"},{"id":24,"name":"Un-Recognized"},{"id":25,"name":"Tribal/Social Welfare Dept."}]
 ```
-
+## Institution Categories   
+Lists all institution categories available    
 ### GET /api/v1/instcategories
 
 ```
