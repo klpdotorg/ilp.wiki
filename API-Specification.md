@@ -16,6 +16,7 @@
 > /api/v:version/boundarytype  
 > /api/v:version/boundarytype/<pk>  
 # Institutions
+
 # InstitutionManagements   
 > /api/v:version/institution/managements   
 # InstitutionCategories   
@@ -23,7 +24,7 @@
 # Languages   
 > /api/v:version/institution/languages
 # StudentGroups
-> /api/v:version/institution/{institutionid}/studentgroups/  
+> /api/v:version/institutions/{institutionid}/studentgroups/  
 > /api/v:version/studentgroups/  
 > /api/v:version/students/{student id}/studentgroups/  
 # Students
@@ -234,7 +235,7 @@ Some reference to KLP codebase:
 
 
 ## School
-### GET /api/v1/schools/list. Returns 50 school name and IDs. Paginated.
+### GET /api/v1/institutions/. Returns 10 school name, IDs and details. Paginated.
 Optional query parameters:
 
 * `geometry` => [no] / yes
@@ -268,11 +269,19 @@ Response Struct:
             "admin2": :institution_admin2(block),
             "admin3": :institution_admin3(cluster),
             "address_full": :institution_address,
-            "dise_info": "", #TODO
+            "dise": X12XXXX,
             "type": {
                 "id": :institute_type_char_id,
                 "name": :institute_type
-            }
+            },
+            "category": 11,
+            "languages": [],
+            "dise": null,
+            "area": null,
+            "landmark": "bangalore",
+            "pincode": null,
+            "gender": "co-ed",
+            "management": 1
         },
         ...
     ]
