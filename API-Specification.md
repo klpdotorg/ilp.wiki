@@ -16,7 +16,7 @@
 > /api/v:version/boundarytype  
 > /api/v:version/boundarytype/<pk>  
 # Institutions
-
+> [api/v:version/institutions/](https://github.com/klpdotorg/ilp/wiki/API-Specification#get-apiv1institutions-returns-10-school-name-ids-and-details-paginated)
 # InstitutionManagements   
 > /api/v:version/institution/managements   
 # InstitutionCategories   
