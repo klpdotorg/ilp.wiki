@@ -312,11 +312,19 @@ When geometry=yes
                 "admin2": :institution_admin2(block),
                 "admin3": :institution_admin3(cluster),
                 "address_full": :institution_address,
-                "dise_info": "", #TODO
+                "dise": X1XX233,
                 "type": {
                     "id": :institute_type_char_id,
                     "name": :institute_type
-                }
+                },
+                "category": 11,
+                "languages": [],
+                "dise": null,
+                "area": null,
+                "landmark": "bangalore",
+                "pincode": null,
+                "gender": "co-ed",
+                "management": 1
             },
             "geometry": {
                 "type": "Point",
