@@ -17,6 +17,7 @@
 > /api/v:version/boundarytype/<pk>  
 # Institutions
 > [api/v:version/institutions/](https://github.com/klpdotorg/ilp/wiki/API-Specification#get-apiv1institutions-returns-10-school-name-ids-and-details-paginated)
+> [api/v:version/institutions/info/](https://github.com/klpdotorg/ilp/wiki/API-Specification#get-apiv1schoolsinfo-returns-10-school-name-and-ids-paginated)
 # InstitutionManagements   
 > /api/v:version/institution/managements   
 # InstitutionCategories   
@@ -342,7 +343,7 @@ Some reference to KLP codebase:
 
 SchoolsList: https://github.com/klpdotorg/dubdubdub/blob/develop/apps/schools/api_views/school.py#L30
 
-### GET /api/v1/schools/info. Returns 50 school name and IDs. Paginated.
+### GET /api/v1/institutions/info. Returns 10 school name and IDs. Paginated.
 Optional query parameters:
 
 * `geometry` => [no] / yes
@@ -384,7 +385,7 @@ Response Struct:
                 "name": :institution.institution_mla.name
             },
             "ward": null,
-            "dise_code": :institution.dise_code,
+            "dise": XX121212X,
             "type": {
                 "id": :institute_type_char_id,
                 "name": :institute_type
