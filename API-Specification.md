@@ -3,10 +3,17 @@
 > /api/v:version/users/register   
 # Boundary
 ## Admin boundaries
-> /api/v:version/boundary/admin1s  
-> /api/v:version/boundary/admin1/:id/admin2  
-> /api/v:version/boundary/admin1/:id/admin3  
-> /api/v:version/boundary/admin3s  
+> GET [/api/v:version/boundary/admin1s/](https://github.com/klpdotorg/ilp/wiki/API-Specification#get-apivversionboundaryadmin1s-returns-all-admin1district-boundaries) 
+
+> GET [/api/v:version/boundary/admin1/:id/admin2/](https://github.com/klpdotorg/ilp/wiki/API-Specification#get-apivversionboundaryadmin1idadmin2-returns-all-admin2block-boundaries-in-the-district) 
+
+> GET [/api/v:version/boundary/admin1/:id/admin3/](https://github.com/klpdotorg/ilp/wiki/API-Specification#get-apivversionboundaryadmin1idadmin3-returns-all-admin3cluster-boundaries-in-the-district)
+
+> GET [/api/v:version/boundary/admin2s/](https://github.com/klpdotorg/ilp/wiki/API-Specification#get--apivversionboundaryadmin2s-returns-all-admin2block) 
+
+> GET [/api/v:version/boundary/admin2/:id/admin3/](https://github.com/klpdotorg/ilp/wiki/API-Specification#get-apivversionboundaryadmin2idadmin3-returns-all-admin3cluster-boundaries-in-the-block)
+
+> GET [/api/v:version/boundary/admin3s/](https://github.com/klpdotorg/ilp/wiki/API-Specification#get-apivversionboundaryadmin3s-returns-all-admin1district-boundaries) 
 ## Boundaries
 > /api/v:version/boundaries/  
 ## ElectoralBoundaries  
@@ -66,7 +73,7 @@ Query params:
 `parent` = parent id. Returns all children of a particular parent boundary. (OPTIONAL)  
 
 ## Admin Boundaries
-### GET /api/v:version/boundary/admin1s. Returns all admin1(district) boundaries.
+### GET /api/v:version/boundary/admin1s/. Returns all admin1(district) boundaries.
 Query Params:  
 * `school_type` => [all]/primary/pre
 * `meetingreport` => true
@@ -90,11 +97,9 @@ Response Struct:
     ]
 }
 ```
-Some reference to KLP codebase:
-* [Admin1s](https://github.com/klpdotorg/dubdubdub/blob/develop/apps/schools/api_views/boundary.py#L109), [KLPListAPIView](https://github.com/klpdotorg/dubdubdub/blob/develop/apps/common/views.py#L25), [BoundarySerializer](https://github.com/klpdotorg/dubdubdub/blob/develop/apps/schools/serializers.py#L22), [URL.py](https://github.com/klpdotorg/dubdubdub/blob/develop/dubdubdub/api_urls.py#L104)
 
 
-### GET /api/v:version/boundary/admin1/:id/admin2. Returns all admin2(block) boundaries in the district.
+### GET /api/v:version/boundary/admin1/:id/admin2/. Returns all admin2(block) boundaries in the district.
 Query Params:
 
 Response Struct:
@@ -116,11 +121,9 @@ Response Struct:
     ]
 }
 ```
-Some reference to KLP codebase:
-* [Admin2sInsideAdmin1](https://github.com/klpdotorg/dubdubdub/blob/develop/apps/schools/api_views/boundary.py#L146)
 
 
-### GET /api/v:version/boundary/admin1/:id/admin3. Returns all admin3(cluster) boundaries in the district.
+### GET /api/v:version/boundary/admin1/:id/admin3/. Returns all admin3(cluster) boundaries in the district.
 Query Params:
 
 Response Struct:
@@ -142,11 +145,8 @@ Response Struct:
     ]
 }
 ```
-Some reference to KLP codebase:
-* [Admin3sInsideAdmin1](https://github.com/klpdotorg/dubdubdub/blob/develop/apps/schools/api_views/boundary.py#L169)
 
-
-### GET  /api/v:version/boundary/admin2s. Returns all admin2(block).
+### GET  /api/v:version/boundary/admin2s/. Returns all admin2(block).
 Query Params:
 * `school_type` => [all]/primary_school/preschools
 * `meetingreport` => true
@@ -177,11 +177,8 @@ Response Struct:
     ]
 }
 ```
-Some reference to KLP codebase:
-* [Admin2s](https://github.com/klpdotorg/dubdubdub/blob/develop/apps/schools/api_views/boundary.py#L189)
 
-
-### GET /api/v:version/boundary/admin2/:id/admin3. Returns all admin3(cluster) boundaries in the block.
+### GET /api/v:version/boundary/admin2/:id/admin3/. Returns all admin3(cluster) boundaries in the block.
 Query Params:
 
 Response Struct:
@@ -203,11 +200,8 @@ Response Struct:
     ]
 }
 ```
-Some reference to KLP codebase:
-* [Admin3sInsideAdmin2](https://github.com/klpdotorg/dubdubdub/blob/develop/apps/schools/api_views/boundary.py#L227)
 
-
-### GET /api/v:version/boundary/admin3s. Returns all admin1(district) boundaries.
+### GET /api/v:version/boundary/admin3s/. Returns all admin1(district) boundaries.
 Query Params:
 * `school_type` => [all]/primary_school/preschools
 * `meetingreport` => true
@@ -231,9 +225,6 @@ Response Struct:
     ]
 }
 ```
-Some reference to KLP codebase:
-* [Admin3s](https://github.com/klpdotorg/dubdubdub/blob/develop/apps/schools/api_views/boundary.py#L242)
-
 
 ## School
 ### GET /api/v1/institutions/. Returns 10 school name, IDs and details. Paginated.
