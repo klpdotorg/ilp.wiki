@@ -19,11 +19,11 @@ curl -X POST \
 ```
 
 ## Login
-To signup, you have to issue a POST call to `http://ilp.org.in/api/v1/users/register/` with `email` and `password` fields.
+To login, you have to issue a POST call to `http://ilp.org.in/api/v1/users/login/` with `email` and `password` fields.
 
 ```
 curl -X POST \
-  http://ilp.org.in/api/v1/users/register/ \
+  http://ilp.org.in/api/v1/users/login/ \
   -H 'cache-control: no-cache' \
   -H 'content-type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW' \
   -F email=dev@klp.org.in \
