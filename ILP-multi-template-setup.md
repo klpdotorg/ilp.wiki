@@ -49,6 +49,18 @@ Other values you can get through the tag are -
 
 Using `state_variables` help avoiding the need for creating different templates for simple differences like name, logo etc. For significant differences like an "About Us" page, it is recommended to create different html files and put them into respective folders in `templates/states`.
 
+## Django views
+If any python code inside the app views need to access the current site code, it can do so like -
+```
+from django.conf import settings
+print settings.ILP_STATE_ID
+```
+
+## Javascript
+All the AJAX requests originating from ILP will have a `state` parameter appended to it's data object. So in normal circumstances, one doesn't need to pass the state parameter explicitly. If a state parameter is passed explicitly, the frontend framework uses that instead of the current site/domain that ilp is using.
+
+The current state code can be retrieved during runtime in javascript files using `window.klp.STATE_CODE`.
+
 ## Deployment
 ILP is currently hosted in a single AWS EC2 server. To run different state sites like klp.org.in, olp.org.in etc from one code base (git repo), different gunicorn instances need to be launched with different `settings.py` files containing site specific template settings as listed above.
 
