@@ -26,7 +26,7 @@ curl -X POST \
   http://ilp.org.in/api/v1/users/login/ \
   -H 'cache-control: no-cache' \
   -H 'content-type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW' \
-  -F email=dev@klp.org.in \
+  -F username=dev@klp.org.in \
   -F password=password 
 ```
 
