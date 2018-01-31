@@ -39,8 +39,8 @@
 > /api/v:version/students/  
 > /api/v:version/institution/{institutionid}/studentgroups/{id}/students/  
 > /api/v:version/studentgroups/{id}/students/  
-# QuestionGroup mapping
-> /api/v1/questiongroupinstitutionmap   
+# [QuestionGroup mapping](https://github.com/klpdotorg/ilp/wiki/API-Specification#questiongroup-institution-mapping)
+> [POST /api/v1/questiongroupinstitutionmap ](https://github.com/klpdotorg/ilp/wiki/API-Specification#post-apiv1questiongroupinstitutionmap)  
 > /api/v1/questiongroupstudentgroupmap
 -------
 ## Users   
