@@ -585,3 +585,15 @@ Result:
     {"count":2,"results":[{"questiongroup":21,"institution":44789,"status":"AC"},
     {"questiongroup":21,"institution":13449,"status":"AC"}]}
 
+### POST /api/v1/questiongroupstudentgroupmap/    
+This endpoint allows mapping an assessment to a studentgroup or studentgroups under specified institutions/boundaries.   
+
+'/assessmentstudentgroupmap/'
+
+-To create the mapping pass one or more comma separated boundary ids or institution ids, along with one or more assessment ids and student groups in a POST request
+e.g.
+```
+/assessmentstudentgroupmap/?assessmentid=65,66&boundaryid=586&studentgroup=7
+```
+
+
