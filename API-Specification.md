@@ -40,7 +40,7 @@
 > /api/v:version/institution/{institutionid}/studentgroups/{id}/students/  
 > /api/v:version/studentgroups/{id}/students/  
 # QuestionGroup mapping
-> /api/v1/questiongroupinstitutionmap
+> /api/v1/questiongroupinstitutionmap   
 > /api/v1/questiongroupstudentgroupmap
 -------
 ## Users   
@@ -562,25 +562,26 @@ ILP(QGroupAnswersMetaAPIView): https://github.com/klpdotorg/ilp/blob/master/apps
 
 ## Questiongroup Institution mapping
 ### POST /api/v1/questiongroupinstitutionmap/    
-**Parameters: **   
+** Parameters: **   
 questiongroup_ids - Comma separated list of ids. If only one id is passed, don't add a trailing comma.     
 institution_ids - Comma separated list of ids. If only one id is passed, don't add a trailing comma.     
 boundary_ids - Comma separated list of ids. If only one id is passed, don't add a trailing comma.     
 
 This endpoint is used to map assessments to institutions or boundaries. If only boundary ids are specified, the assessment is mapped to all institutions under that particular boundary. If institution ids are specified assessment is mapped to that particular institution. 
 
-Example:      
+**Example:**    
 
-```curl -X POST \
-  http://localhost:8000/api/v1/questiongroupinstitutionmap/ \
-  -H 'authorization: Token fff1b43cb79a75a82d674f79495173759f566ac2' \
-  -H 'cache-control: no-cache' \
-  -H 'content-type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW' \
-  -H 'postman-token: 9c2742c5-049b-81a6-2e76-74f94521099f' \
-  -F 'institution_ids=44789,13449' \
-  -F 'questiongroup_ids=21'```
+     curl -X POST \
+     http://localhost:8000/api/v1/questiongroupinstitutionmap/ \
+     -H 'authorization: Token fff1b43cb79a75a82d674f79495173759f566ac2' \
+     -H 'cache-control: no-cache' \
+     -H 'content-type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW' \
+     -H 'postman-token: 9c2742c5-049b-81a6-2e76-74f94521099f' \
+     -F 'institution_ids=44789,13449' \
+     -F 'questiongroup_ids=21'
 
 Result:
 
-```{"count":2,"results":[{"questiongroup":21,"institution":44789,"status":"AC"},{"questiongroup":21,"institution":13449,"status":"AC"}]}```
+    {"count":2,"results":[{"questiongroup":21,"institution":44789,"status":"AC"},
+    {"questiongroup":21,"institution":13449,"status":"AC"}]}
 
