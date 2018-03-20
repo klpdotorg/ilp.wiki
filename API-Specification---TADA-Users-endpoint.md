@@ -23,9 +23,12 @@ POST to `/api/v1/tada/users/` (Sample JSON provided below). `mobile_no`, `passwo
 401 Unauthorized - if user issuing the call is not authenticated at all. Even if user is authenticated, he/she has to have the right permissions to create users.    
 `{'id': 21113, 'groups': <QuerySet [{'name': 'tada_deo'}]>, 'last_login': None, 'email': 'tadadeo1@klp.org.in', 'mobile_no': '5555533321', 'mobile_no1': None, 'first_name': 'Tada', 'last_name': 'DEO', 'is_active': True, 'is_staff': False, 'is_superuser': False, 'sms_verification_pin': None, 'is_mobile_verified': False, 'dob': None, 'source': None, 'changed': '2018-03-20T10:31:05.516840+05:30', 'created': '2018-03-20T10:31:05.491077+05:30', 'opted_email': False, 'image': None, 'about': None, 'twitter_handle': None, 'fb_url': None, 'website': None, 'photos_url': None, 'youtube_url': None, 'user_type': None, 'user_permissions': []}`    
 
+### To view user details for a particular user id
+GET `/api/v1/tada/users/<userid>/`
+
 ### TO EDIT USERS:
 
-PATCH/PUT to `/api/v1/tada/users` with partial or complete data about users.   
+PATCH/PUT to `/api/v1/tada/users/<userid>/` with partial or complete data about users.   
 
 `{
             "first_name": "Firstname",
@@ -37,7 +40,7 @@ Administrators will be able to edit any user and a logged in user will be able t
 Status code 200 OK is returned on successful edit. 403 forbidden if user doesn't have permissions to edit. 401 Unauthorized if user is unauthenticated/anonymous.     
 
 ### To DELETE users    
-DELETE to `/api/v1/tada/users`  
+DELETE to `/api/v1/tada/users/<userid>/`  
 
 204 is returned on successful delete. No content is there in the response .   
 
