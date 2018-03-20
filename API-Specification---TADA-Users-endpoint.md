@@ -41,7 +41,48 @@ DELETE to `/api/v1/tada/users`
 ### To LIST all users   
 GET to `/api/v1/tada/users`      
 
-`{'next': None, 'previous': None, 'count': 3, 'results': [OrderedDict([('id', 21002), ('is_active', True), ('is_staff', False), ('is_superuser', False), ('is_email_verified', False), ('is_mobile_verified', False), ('groups', <QuerySet [{'name': 'ilp_auth_user'}, {'name': 'ilp_konnect_user'}]>), ('last_login', None), ('email', 'shivananditagi68@gmail.com'), ('mobile_no', '9535552769'), ('mobile_no1', None), ('first_name', 'SHIVANAND'), ('last_name', None), ('dob', None), ('source', None), ('changed', '2018-03-20T10:57:00.749389+05:30'), ('created', None), ('opted_email', False), ('image', None), ('about', None), ('twitter_handle', None), ('fb_url', None), ('website', None), ('photos_url', None), ('youtube_url', None), ('user_type', 'VR'), ('user_permissions', [])]), OrderedDict([('id', 21110), ('is_active', True), ('is_staff', False), ('is_superuser', False), ('is_email_verified', False), ('is_mobile_verified', False), ('groups', <QuerySet [{'name': 'tada_deo'}]>), ('last_login', None), ('email', 'testdeo1@klp.org.in'), ('mobile_no', '5231234532'), ('mobile_no1', None), ('first_name', 'TADA'), ('last_name', 'DEO'), ('dob', None), ('source', None), ('changed', '2018-03-20T10:57:00.732754+05:30'), ('created', '2018-03-15T12:56:37.662000+05:30'), ('opted_email', False), ('image', None), ('about', None), ('twitter_handle', None), ('fb_url', None), ('website', None), ('photos_url', None), ('youtube_url', None), ('user_type', None), ('user_permissions', [])]), OrderedDict([('id', 21021), ('is_active', True), ('is_staff', False), ('is_superuser', False), ('is_email_verified', False), ('is_mobile_verified', False), ('groups', <QuerySet [{'name': 'ilp_auth_user'}, {'name': 'ilp_konnect_user'}]>), ('last_login', None), ('email', 'tnrajanayak@gmail.com'), ('mobile_no', '9686501242'), ('mobile_no1', None), ('first_name', 'RAJANAYAK'), ('last_name', None), ('dob', None), ('source', None), ('changed', '2018-03-20T10:57:00.742230+05:30'), ('created', None), ('opted_email', False), ('image', None), ('about', None), ('twitter_handle', None), ('fb_url', None), ('website', None), ('photos_url', None), ('youtube_url', None), ('user_type', 'VR'), ('user_permissions', [])])]}`
+`{
+    "next": "http://localhost:8000/api/v1/tada/users/?page=2",
+    "previous": null,
+    "count": 18482,
+    "results": [
+        {
+            "id": xxx,
+            "is_active": true,
+            "is_staff": false,
+            "is_superuser": false,
+            "is_email_verified": true,
+            "is_mobile_verified": false,
+            "groups": [
+                "ilp_auth_user",
+                "ilp_konnect_user"
+            ],
+            "last_login": "2014-10-10T12:31:59.950024+05:30",
+            "email": "yrdy@gmail.com",
+            "mobile_no": "32342342344",
+            "mobile_no1": null,
+            "first_name": "Suma",
+            "last_name": "CN",
+            "dob": null,
+            "source": null,
+            "changed": "2014-10-10T12:33:22.585294+05:30",
+            "created": "2014-10-10T12:31:58.625452+05:30",
+            "opted_email": false,
+            "image": null,
+            "about": "",
+            "twitter_handle": "",
+            "fb_url": "",
+            "website": "",
+            "photos_url": "",
+            "youtube_url": "",
+            "user_type": null,
+            "user_permissions": []
+        },
+        {
+           "more user data...."
+         }  
+    ]
+}`
 
 ### TO VIEW PROFILE:    
 
