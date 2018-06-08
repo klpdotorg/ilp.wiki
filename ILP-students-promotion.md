@@ -16,6 +16,13 @@ The first argument is the target academic year and the second one is the class.
 
 This process has to be repeated for classes upto 10. If you wish to run the script in background, you can do so by running `nohup python manage.py promote_primary 1819 ` 1>output 2>error &`
 
+## Insert the new academic year for clasess 4 & 5 in assessments_surveytagclassmapping
+
+```
+insert into assessments_surveytagclassmapping (sg_name, academic_year_id, tag_id) values ('4', '1819', 'gka');
+insert into assessments_surveytagclassmapping (sg_name, academic_year_id, tag_id) values ('5', '1819', 'gka');
+```
+
 ## Copy IDs of schools that are going to conduct GKA program in the new academic year to assessments_surveytaginstitutionmapping
 
 You can do a direct import to assessments_surveytaginstitutionmapping via sql/csv of list of schools. If the new year has same list of schools as any of the previous years, there is a management command to help this process. You can call it like this - 
