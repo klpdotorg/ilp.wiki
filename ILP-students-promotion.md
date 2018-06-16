@@ -14,7 +14,7 @@ The primary classes need to be promoted one by one because they contain a lot mo
 
 The first argument is the target academic year and the second one is the class.
 
-This process has to be repeated for classes upto 10. If you wish to run the script in background, you can do so by running `nohup python manage.py promote_primary 1819 ` 1>output 2>error &`
+This process has to be repeated for classes upto 10. If you wish to run the script in background, you can do so by running `nohup python manage.py promote_primary 1819 1 1>output 2>error &`
 
 ## Insert the new academic year for clasess 4 & 5 in assessments_surveytagclassmapping
 
