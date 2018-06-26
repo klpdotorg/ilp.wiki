@@ -5,16 +5,16 @@ If 2nd line crash then we can run the command --skip=3.
 The first arguments listed below:
 1. report_type (required) : DistrictReport, DistrictReportSummarized, BlockReport, BlockReportSummarized, ClusterReport, ClusterReportSummarized, GPMathContestReport, GPMathContestReportSummarized, SchoolReport, SchoolReportSummarized
 2. from (required): This is a from date of data gathering. format - YYYY-MM-DD
-to (required): This is a to date of data gathering. format - YYYY-MM-DD
-3. filepath (required) : the location of csv file
-4. skip (optional) : give integer value to resume the brocken iteration 
-5. dry (otional) : for dry running the commands    
+2. to (required): This is a date of data gathering. format - YYYY-MM-DD
+3. filepath (required): the location of CSV file
+4. skip (optional): give integer value to resume the broken iteration 
+5. dry (optional): for dry running the commands    
 
 ## CSV formats  for contact list
-1. District level : First Name, Last Name, Mobile Number, role, district_name
+1. District level: First Name, Last Name, Mobile Number, role, district_name
 2. Block level: First Name, Last Name, Mobile Number, role, block_name, district_name
-3. Cluster level : First Name, Last Name, role, Mobile Number, cluster_name, block_name, district_name
-4. School level : First Name, Last Name, Mobile Number, role, school_code, School Name, cluster_name, block_name, district_name
+3. Cluster level: First Name, Last Name, role, Mobile Number, cluster_name, block_name, district_name
+4. School level: First Name, Last Name, Mobile Number, role, school_code, School Name, cluster_name, block_name, district_name
 5. GP level : First Name, Last Name, Mobile Number, role, gp_code, gp_name, block_name, district_name
 
 ### Role
