@@ -16,6 +16,7 @@ The first arguments listed below:
 ## Sample command to generate a GKA only report
 
 By default, all three sections of a report (as applicable): GKA, GP and household survey are all generated for reports. But if there's a need to generate specific sections of the reports alone, customization is possible.   
+** Note: GKA only reports are applicable only to district, block, cluster reports. Passing in filters indiscriminately might result in truncated reports **  
 
 Example:   
 ```python manage.py sendreports DistrictReport --from=201806 --to=201809 --gka=True --gp=False --hhsurvey=False /path/to/csv/file```    
@@ -32,6 +33,11 @@ This will generate a district report with GKA and GP sections alone.
 Note:   
 1. Some reports such as school and GP reports do NOT have a GKA section at all. In that case, specifying gka=True, gp=False, hhsurvey=False will be the equivalent of producing a dummy, empty report. 
 2. DistrictSummarized, BlockSummarized and ClusterSummarized reports should not be generated with any of these filters above.   
+
+## Generating GP contest sections alone in reports
+To generate GP contest section alone in a report, please pass in gp=True, gka=False, hhsurvey=False in the filter list.  
+For example:   
+```python manage.py sendreports GPMathContestReport --from=201806 --to=201809 --gka=False --gp=True --hhsurvey=False /path/to/csv/file```    
 
 ## CSV formats  for contact list
 1. District level: First Name, Last Name, Mobile Number, role, district_name
