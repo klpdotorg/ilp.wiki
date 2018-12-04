@@ -25,11 +25,20 @@ hh_question_ids=[269, 144, 145, 138]
 ```
 
 ## Sample Reports
+Below are a few sample reports in English and Kannada        
+### English reports
+[District Report](files/samplereports/english/District.pdf "District Report PDF")    
+[Block Report](files/samplereports/english/Block.pdf "Block Report PDF")    
+[Cluster Report](files/samplereports/english/Cluster.pdf "Cluster Report PDF")   
+[GP Report](files/samplereports/english/GPReport.pdf "GP Report PDF")    
 
-[District Report](files/samplereports/english/District.pdf "District Report PDF")
-[Block Report](files/samplereports/english/Block.pdf "Block Report PDF")
-[Cluster Report](files/samplereports/english/Cluster.pdf "Cluster Report PDF")
-[GP Report](files/samplereports/english/GPReport.pdf "GP Report PDF")
+### Kannada reports
+[District Report](files/samplereports/kannada/District.pdf "District Report PDF")    
+[Block Report](files/samplereports/kannada/Block.pdf "Block Report PDF")    
+[Cluster Report](files/samplereports/kannada/Cluster.pdf "Cluster Report PDF")   
+[GP Report](files/samplereports/kannada/GPReport.pdf "GP Report PDF")   
+
+##Generating and Sending Reports
 
 Now we can generate and send links using sendreports command.
 _python manage.py sendreports BlockReport --from=201706  --to=201803 filepath_
