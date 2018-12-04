@@ -38,7 +38,7 @@ Below are a few sample reports in English and Kannada
 [Cluster Report](files/samplereports/kannada/Cluster.pdf "Cluster Report PDF")   
 [GP Report](files/samplereports/kannada/GPReport.pdf "GP Report PDF")   
 
-##Generating and Sending Reports
+## Generating and Sending Reports
 
 Now we can generate and send links using sendreports command.
 _python manage.py sendreports BlockReport --from=201706  --to=201803 filepath_
