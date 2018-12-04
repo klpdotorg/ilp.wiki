@@ -1,3 +1,36 @@
+# Introduction to Reports
+Reports have three sections:
+1. GKA section and a GKA breakdown by block/cluster section
+2. GP contest section
+3. Community survey section
+
+Reports can be generated in full or by specifying only a section. Reports have to be generated for a specific state by altering the configuration files for that state.
+
+## Configuration
+
+Reports have to be generated for specific states by specifying the associated survey, assessment, question ids. Configuration files
+are inside of ```apps/reports/config```. Config files are in the .ini format. When a new state is added, a new configuration file has to be added for that state.
+
+Example:
+
+```
+[gpcontest]
+gpcontest_survey_id=2
+[gka]
+gka_survey_id=11
+[household_survey]
+hh_survey_id=7
+hh_questiongroup_ids=[18,20]
+hh_question_ids=[269, 144, 145, 138]
+```
+
+## Sample Reports
+
+[District Report](files/samplereports/english/District.pdf "District Report PDF")
+[Block Report](files/samplereports/english/Block.pdf "Block Report PDF")
+[Cluster Report](files/samplereports/english/Cluster.pdf "Cluster Report PDF")
+[GP Report](files/samplereports/english/GPReport.pdf "GP Report PDF")
+
 Now we can generate and send links using sendreports command.
 _python manage.py sendreports BlockReport --from=201706  --to=201803 filepath_
 Here we can use optional arguments, --dry for dry running the CSV file without sending the SMS. And --skip for skipping the line when any line crash. 
